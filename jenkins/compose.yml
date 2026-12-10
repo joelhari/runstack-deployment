@@ -1,7 +1,9 @@
 name: runstack-deployment
 services:
   jenkins:
-    image: jenkins/jenkins:lts-jdk21
+    build:
+      context: .
+      dockerfile: Dockerfile
     environment:
       DOCKER_HOST: unix:///var/run/docker.sock
     ports:
