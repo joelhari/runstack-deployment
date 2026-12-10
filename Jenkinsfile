@@ -25,7 +25,9 @@ pipeline {
                 '''
 
                 dir('runstack/backend') {
-                    sh './gradlew clean build --args="--spring.profiles.active=test"'
+                    withEnv(['SPRING_PROFILES_ACTIVE=test']) {
+                        sh './gradlew clean build'
+                    }
                 }
 
                 sh '''
